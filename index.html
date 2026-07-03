@@ -1,0 +1,823 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>CCE 1</title><meta name="data-notion-page-icon" content="😃"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%98%83%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="391f4516-3f58-8073-ac55-c4e0b42f471c" class="page sans" data-notion-page-icon="😃"><header><img class="page-cover-image" src="https://app.notion.com/images/page-cover/webb3.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon" data-emoji="😃"></span></div><h1 class="page-title" dir="auto">CCE 1</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="391f4516-3f58-8065-b33c-ee5f322f0781" style="display:inline-block" dir="auto">SECTION A – CONCEPT CARDS</h1><h1 id="391f4516-3f58-8013-bb1b-d2e7e073bcb6" style="display:inline-block" dir="auto">1. Sentence Segmentation</h1><h2 id="391f4516-3f58-80a3-bbc3-fca2fb6afb24" style="display:inline-block" dir="auto">Definition</h2><p id="391f4516-3f58-80ff-ac2e-fb5bd9f33918" class="" dir="auto">Sentence Segmentation is the process of dividing a large piece of text into individual sentences by identifying sentence boundaries using punctuation marks and language-specific rules. It is the first step in many NLP pipelines because most NLP models process one sentence at a time.</p><hr id="391f4516-3f58-80b8-9561-e8f2c06fa677" dir="auto"/><h2 id="391f4516-3f58-808f-a072-ec86cfb44dff" style="display:inline-block" dir="auto">Purpose</h2><ul id="391f4516-3f58-80f4-ba30-cfd2f1c0d09a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">To split long text into manageable units.</li></ul><ul id="391f4516-3f58-8071-b4ea-cecee66f35e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">To preserve the meaning of individual sentences.</li></ul><ul id="391f4516-3f58-8005-9909-f1e0954338be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">To improve the accuracy of downstream NLP tasks.</li></ul><ul id="391f4516-3f58-80c1-8048-d5b3bcc234b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">To prepare text for tokenization and further preprocessing.</li></ul><hr id="391f4516-3f58-8075-a8f9-d20617abc95d" dir="auto"/><h2 id="391f4516-3f58-80ff-b560-e6cff11e24ab" style="display:inline-block" dir="auto">Working Principle</h2><p id="391f4516-3f58-8037-b35a-f8c1a981d7ca" class="" dir="auto">Sentence segmentation algorithms detect sentence-ending punctuation such as periods (<code>.</code>), question marks (<code>?</code>), and exclamation marks (<code>!</code>). Advanced methods also use contextual rules and machine learning models to distinguish between actual sentence endings and abbreviations (e.g., &quot;Dr.&quot;, &quot;Mr.&quot;).</p><h3 id="391f4516-3f58-80b3-9534-fe6bc3609455" style="display:inline-block" dir="auto">Workflow</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="391f4516-3f58-8018-8da0-d34f96aba6b9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Raw Text
+      ↓
+Detect Sentence Boundaries
+      ↓
+Split into Individual Sentences</code></pre><hr id="391f4516-3f58-80d5-9187-cacf2a095736" dir="auto"/><h2 id="391f4516-3f58-805f-8689-e82239ce7eb4" style="display:inline-block" dir="auto">Example</h2><p id="391f4516-3f58-80d7-935b-cab01a1c856f" class="" dir="auto"><strong>Input</strong></p><pre id="391f4516-3f58-8042-bcef-ca02f9f1f9d3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Dr. Sharma teaches NLP. Students enjoy the lectures! They also work on projects.</code></pre><p id="391f4516-3f58-8059-bd95-cb2f3bd4c739" class="" dir="auto"><strong>Output</strong></p><pre id="391f4516-3f58-8000-8e8a-fc305afd5598" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1. Dr. Sharma teaches NLP.
+2. Students enjoy the lectures!
+3. They also work on projects.</code></pre><hr id="391f4516-3f58-80c8-ae0b-c83f43b6f76e" dir="auto"/><h2 id="391f4516-3f58-8007-b23b-c8d9106b936f" style="display:inline-block" dir="auto">Advantages</h2><ul id="391f4516-3f58-8068-8b3b-f84207c4ada6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves readability and organization of text.</li></ul><ul id="391f4516-3f58-802a-bc53-f652da511a2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Increases the accuracy of translation and summarization.</li></ul><ul id="391f4516-3f58-80eb-894c-eb8a3f353dff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Essential for document processing.</li></ul><ul id="391f4516-3f58-80bf-b1bb-f8b6847cb140" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Helps maintain sentence-level context.</li></ul><hr id="391f4516-3f58-80b4-99ae-dc28b5d37cef" dir="auto"/><h2 id="391f4516-3f58-8073-94c2-da0db9803850" style="display:inline-block" dir="auto">Limitations</h2><ul id="391f4516-3f58-8013-a5b4-e88c12ca394e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Difficult to identify abbreviations correctly.</li></ul><ul id="391f4516-3f58-8075-959f-e8a4ca4988ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Informal text with poor punctuation reduces accuracy.</li></ul><ul id="391f4516-3f58-8025-9287-e6b8fc7428ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Different languages follow different sentence boundary rules.</li></ul><hr id="391f4516-3f58-80c2-9668-ff88c4262159" dir="auto"/><h2 id="391f4516-3f58-8052-ae1a-cb6cce029703" style="display:inline-block" dir="auto">Applications</h2><ul id="391f4516-3f58-8064-bf37-ea21cacdf25f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Machine Translation</li></ul><ul id="391f4516-3f58-8086-a4e7-dc19f024ef17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Text Summarization</li></ul><ul id="391f4516-3f58-8091-8002-e725627f8a3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Question Answering Systems</li></ul><ul id="391f4516-3f58-809a-82c6-d06838913ab5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chatbots</li></ul><ul id="391f4516-3f58-80c0-8ad6-cc66c6d362ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Document Analysis</li></ul><hr id="391f4516-3f58-80d7-81cd-fc947c90f7b5" dir="auto"/><h1 id="391f4516-3f58-80d0-ae66-ec4d672a40d3" style="display:inline-block" dir="auto">2. Tokenization</h1><h2 id="391f4516-3f58-80b8-86a2-ce425a869c5c" style="display:inline-block" dir="auto">Definition</h2><p id="391f4516-3f58-8015-99b5-f97bc8bc5367" class="" dir="auto">Tokenization is the process of breaking text into smaller meaningful units called <strong>tokens</strong>. These tokens may be words, subwords, characters, or sentences depending on the application.</p><hr id="391f4516-3f58-80cf-b3fe-ea355feb32c5" dir="auto"/><h2 id="391f4516-3f58-8096-b052-f9238ffe482d" style="display:inline-block" dir="auto">Purpose</h2><ul id="391f4516-3f58-80c6-a392-ef1c1afb5437" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Converts raw text into machine-readable units.</li></ul><ul id="391f4516-3f58-80a6-b246-e80acb1ad6ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Forms the foundation of almost every NLP task.</li></ul><ul id="391f4516-3f58-80e2-a37a-f74cbcc984ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enables feature extraction and vectorization.</li></ul><hr id="391f4516-3f58-80fc-8216-d413dc12b746" dir="auto"/><h2 id="391f4516-3f58-80f0-8c36-ca7359c8d246" style="display:inline-block" dir="auto">Working Principle</h2><p id="391f4516-3f58-8036-a8fd-c539efba2000" class="" dir="auto">The tokenizer scans the text and separates it using spaces, punctuation marks, or learned subword rules. Modern tokenizers such as BPE and WordPiece split unknown words into meaningful subwords instead of complete words.</p><h3 id="391f4516-3f58-8061-bf4d-eaa202ccd176" style="display:inline-block" dir="auto">Workflow</h3><pre id="391f4516-3f58-80a8-8c0f-fac472ef8e50" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Sentence
+      ↓
+Tokenizer
+      ↓
+Word/Subword Tokens</code></pre><hr id="391f4516-3f58-80b5-bf60-db8d4569b2b0" dir="auto"/><h2 id="391f4516-3f58-8011-b3ec-f1e27ec86c89" style="display:inline-block" dir="auto">Example</h2><p id="391f4516-3f58-800b-bead-da8a38f4fb89" class="" dir="auto"><strong>Input</strong></p><pre id="391f4516-3f58-8055-b5ac-c6e1bacad332" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Natural Language Processing is amazing.</code></pre><p id="391f4516-3f58-802b-88df-d4c6f367b5a0" class="" dir="auto"><strong>Word Tokens</strong></p><pre id="391f4516-3f58-8022-8d22-f3ca4cf85612" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">[&quot;Natural&quot;, &quot;Language&quot;, &quot;Processing&quot;, &quot;is&quot;, &quot;amazing&quot;, &quot;.&quot;]</code></pre><p id="391f4516-3f58-8031-9055-dcd580c291e1" class="" dir="auto"><strong>Subword Tokens (WordPiece Example)</strong></p><pre id="391f4516-3f58-80c6-8624-e363e797ebd2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">[&quot;Natural&quot;, &quot;Language&quot;, &quot;Process&quot;, &quot;##ing&quot;]</code></pre><hr id="391f4516-3f58-8060-aa82-db1d6f7e9af2" dir="auto"/><h2 id="391f4516-3f58-8062-84bb-d66bc751b078" style="display:inline-block" dir="auto">Advantages</h2><ul id="391f4516-3f58-804d-b710-f2cf4c11b109" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Converts text into analyzable units.</li></ul><ul id="391f4516-3f58-80b7-b61c-d7b5d5d3595d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Supports different NLP models.</li></ul><ul id="391f4516-3f58-8044-9aae-ec6842d1004b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Helps handle unknown words through subword tokenization.</li></ul><ul id="391f4516-3f58-804f-b0d7-e893def94ae9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves vocabulary management.</li></ul><hr id="391f4516-3f58-805c-a54f-ed72d893b41a" dir="auto"/><h2 id="391f4516-3f58-805e-8f3b-dfbfca5ea6c8" style="display:inline-block" dir="auto">Limitations</h2><ul id="391f4516-3f58-80a3-8aa7-d56b2128007d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Different tokenizers generate different outputs.</li></ul><ul id="391f4516-3f58-80f8-b278-f17f0012e0b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Complex for languages without spaces.</li></ul><ul id="391f4516-3f58-8048-815e-f056ac0e9b75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Incorrect tokenization can affect model accuracy.</li></ul><hr id="391f4516-3f58-806f-aaa0-f5360192d71d" dir="auto"/><h2 id="391f4516-3f58-8062-9dc2-d9a7b067b32e" style="display:inline-block" dir="auto">Applications</h2><ul id="391f4516-3f58-8061-bfb4-d3cbe22eb235" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Search Engines</li></ul><ul id="391f4516-3f58-8049-a0a1-d00473d91e19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chatbots</li></ul><ul id="391f4516-3f58-80cd-83c4-fd454cd6ecc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Text Classification</li></ul><ul id="391f4516-3f58-8025-8e10-c9f6f99db811" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Machine Translation</li></ul><ul id="391f4516-3f58-8049-acdb-e8ffb5709753" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Speech Recognition</li></ul><hr id="391f4516-3f58-8073-8049-dc165bdf15c4" dir="auto"/><h1 id="391f4516-3f58-80c4-bc6d-c9bf6129bde6" style="display:inline-block" dir="auto">3. Case Normalization</h1><h2 id="391f4516-3f58-803d-9a7e-c4fa67daf702" style="display:inline-block" dir="auto">Definition</h2><p id="391f4516-3f58-8092-bba9-e1de9f31f8f5" class="" dir="auto">Case Normalization is the process of converting all text into a consistent letter case, usually lowercase, to ensure that words differing only in capitalization are treated as the same word.</p><hr id="391f4516-3f58-8083-8967-dac2f8f1ca0c" dir="auto"/><h2 id="391f4516-3f58-805e-b7c7-f6d7e3b1e2d1" style="display:inline-block" dir="auto">Purpose</h2><ul id="391f4516-3f58-80a7-878c-d95d4f2806b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduces vocabulary size.</li></ul><ul id="391f4516-3f58-80b7-a750-ee63167fbd3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves word matching.</li></ul><ul id="391f4516-3f58-804d-9bca-fa94f3a865a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Eliminates duplicate word representations.</li></ul><hr id="391f4516-3f58-800f-8303-d131df4f10b3" dir="auto"/><h2 id="391f4516-3f58-8096-b3ed-fd02a1efecf6" style="display:inline-block" dir="auto">Working Principle</h2><p id="391f4516-3f58-80b3-8403-ed0058d3d0dd" class="" dir="auto">Every uppercase letter is converted into lowercase before feature extraction. Some applications preserve uppercase words if capitalization carries meaning (e.g., named entities).</p><h3 id="391f4516-3f58-8047-b033-dc50b589d7df" style="display:inline-block" dir="auto">Workflow</h3><pre id="391f4516-3f58-80b1-832f-d504a1c1fa1d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">APPLE
+Apple
+apple
+        ↓
+Lowercase Conversion
+        ↓
+apple</code></pre><hr id="391f4516-3f58-8054-b806-fbadd19a087c" dir="auto"/><h2 id="391f4516-3f58-80ab-b4b6-f7dae0d73dd3" style="display:inline-block" dir="auto">Example</h2><p id="391f4516-3f58-80d6-83c8-cb126cfe32fd" class="" dir="auto"><strong>Input</strong></p><pre id="391f4516-3f58-80e8-b57c-fb6484174ff6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Apple APPLE apple</code></pre><p id="391f4516-3f58-8031-bd4a-db3e2ad0a3aa" class="" dir="auto"><strong>Output</strong></p><pre id="391f4516-3f58-808a-aa89-d0f68df997a2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">apple
+apple
+apple</code></pre><hr id="391f4516-3f58-807c-b44e-c8e108e3a074" dir="auto"/><h2 id="391f4516-3f58-8058-a0bc-e73f55f83075" style="display:inline-block" dir="auto">Advantages</h2><ul id="391f4516-3f58-809e-935d-e26a35fe240b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simplifies preprocessing.</li></ul><ul id="391f4516-3f58-8000-8e13-ce6964feefa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Saves memory.</li></ul><ul id="391f4516-3f58-803a-ac95-d782b6b96c5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves consistency.</li></ul><ul id="391f4516-3f58-8071-9b81-fb9f4f132dc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduces computational complexity.</li></ul><hr id="391f4516-3f58-80e6-828a-c95b28bd5bc9" dir="auto"/><h2 id="391f4516-3f58-8004-b612-f630c0b05056" style="display:inline-block" dir="auto">Limitations</h2><ul id="391f4516-3f58-80b0-ba59-e0ddfed3cf25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Proper nouns lose capitalization.</li></ul><ul id="391f4516-3f58-80eb-be38-ea88b2df837d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Acronyms such as &quot;NASA&quot; become &quot;nasa&quot;.</li></ul><ul id="391f4516-3f58-802f-b243-c376f04823f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Some semantic information may be lost.</li></ul><hr id="391f4516-3f58-80d4-bdaa-cc9e14a0ccc6" dir="auto"/><h2 id="391f4516-3f58-8045-84f1-d149d1506097" style="display:inline-block" dir="auto">Applications</h2><ul id="391f4516-3f58-80b9-9509-fbc693488463" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Search Systems</li></ul><ul id="391f4516-3f58-80fe-a832-f63d3ade29f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Spam Detection</li></ul><ul id="391f4516-3f58-8014-825d-f14bad22e1d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Information Retrieval</li></ul><ul id="391f4516-3f58-807f-be64-e88ba24bacbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sentiment Analysis</li></ul><hr id="391f4516-3f58-807a-a4f6-e8febb9ad9f7" dir="auto"/><h1 id="391f4516-3f58-806f-9297-c9f31d12f939" style="display:inline-block" dir="auto">4. Stop-word Removal</h1><h2 id="391f4516-3f58-8090-aa81-fec2c0560e81" style="display:inline-block" dir="auto">Definition</h2><p id="391f4516-3f58-8070-ae06-c4cfe7ab2773" class="" dir="auto">Stop-word Removal is the process of eliminating commonly occurring words that contribute little semantic meaning, such as <strong>the, is, of, and, to</strong>.</p><hr id="391f4516-3f58-80fd-9ede-f70d79c6c1af" dir="auto"/><h2 id="391f4516-3f58-8082-8309-e8c48056ac10" style="display:inline-block" dir="auto">Purpose</h2><ul id="391f4516-3f58-8027-8ec5-f19036f116f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Removes unnecessary words.</li></ul><ul id="391f4516-3f58-802c-a0c2-c7b7d3b8ba34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves processing speed.</li></ul><ul id="391f4516-3f58-805f-ac09-f8e848c91b27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduces feature dimensionality.</li></ul><ul id="391f4516-3f58-8072-a056-fbf1bae32eed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Focuses on meaningful keywords.</li></ul><hr id="391f4516-3f58-8063-be72-c8230a37f6ba" dir="auto"/><h2 id="391f4516-3f58-80a1-b6c1-e603ff79fe02" style="display:inline-block" dir="auto">Working Principle</h2><p id="391f4516-3f58-80be-a6a4-ddd14f7e4f56" class="" dir="auto">Each word is compared against a predefined stop-word dictionary. If the word exists in the list, it is removed from the text.</p><h3 id="391f4516-3f58-80cc-81e9-ebf6ec147998" style="display:inline-block" dir="auto">Workflow</h3><pre id="391f4516-3f58-8041-878e-c272f53adf35" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Sentence
+      ↓
+Compare with Stop-word List
+      ↓
+Remove Common Words</code></pre><hr id="391f4516-3f58-80f3-a931-cae388867ac4" dir="auto"/><h2 id="391f4516-3f58-8089-95e9-fe801762c178" style="display:inline-block" dir="auto">Example</h2><p id="391f4516-3f58-80ce-a031-c2227b598345" class="" dir="auto"><strong>Input</strong></p><pre id="391f4516-3f58-80d5-8368-ec664c5bc291" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">The cat is sleeping on the sofa.</code></pre><p id="391f4516-3f58-80ec-b515-cc6a689661c7" class="" dir="auto"><strong>Output</strong></p><pre id="391f4516-3f58-807a-95c8-cd047186946e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cat sleeping sofa</code></pre><hr id="391f4516-3f58-80cc-938c-d96365a30128" dir="auto"/><h2 id="391f4516-3f58-806e-b348-e67c3be24605" style="display:inline-block" dir="auto">Advantages</h2><ul id="391f4516-3f58-8028-bfbb-c7f03b7575e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduces dataset size.</li></ul><ul id="391f4516-3f58-807f-891d-da609536951c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves keyword extraction.</li></ul><ul id="391f4516-3f58-8038-a155-c5ff8ee09578" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Faster model training.</li></ul><ul id="391f4516-3f58-8063-8554-cf329ce34041" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Removes unnecessary noise.</li></ul><hr id="391f4516-3f58-80a7-b2b4-f2d430c51262" dir="auto"/><h2 id="391f4516-3f58-807d-b715-d8c28f73e005" style="display:inline-block" dir="auto">Limitations</h2><ul id="391f4516-3f58-8045-b4b7-dbcd62d3d55d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Some stop words are important in certain tasks.</li></ul><ul id="391f4516-3f58-80df-a3bd-dd0c2aae49b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Can reduce accuracy in sentiment analysis (e.g., &quot;not good&quot;).</li></ul><ul id="391f4516-3f58-80b0-b686-f5eda397082b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Language-dependent.</li></ul><hr id="391f4516-3f58-8006-8b51-c1a2372897f8" dir="auto"/><h2 id="391f4516-3f58-805d-bdb6-e18b03b3a308" style="display:inline-block" dir="auto">Applications</h2><ul id="391f4516-3f58-80d1-a129-f39fcca96fe3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Search Engines</li></ul><ul id="391f4516-3f58-8075-9cdd-e15a89a3e831" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Topic Modeling</li></ul><ul id="391f4516-3f58-802a-9acd-ca5179295197" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Text Mining</li></ul><ul id="391f4516-3f58-805c-ae31-cc15e45bbee3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Information Retrieval</li></ul><hr id="391f4516-3f58-80a7-8f99-f0193438b87a" dir="auto"/><h1 id="391f4516-3f58-8064-a20a-f5f7dcb284b4" style="display:inline-block" dir="auto">5. Stemming</h1><h2 id="391f4516-3f58-80ff-9c0d-c0012c212ec3" style="display:inline-block" dir="auto">Definition</h2><p id="391f4516-3f58-807f-b5a3-dba4b6f268de" class="" dir="auto">Stemming is the process of reducing words to their root or stem form by removing prefixes or suffixes using predefined rules. The resulting stem may not always be a valid dictionary word.</p><hr id="391f4516-3f58-80bc-90b6-ca81f1d42c4b" dir="auto"/><h2 id="391f4516-3f58-80b4-a666-f848dff891b5" style="display:inline-block" dir="auto">Purpose</h2><ul id="391f4516-3f58-808d-aee9-cb247094ff35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduces vocabulary size.</li></ul><ul id="391f4516-3f58-80dc-9168-f46663d1e819" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Groups related words together.</li></ul><ul id="391f4516-3f58-80f1-a9ff-f895a6d72535" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves retrieval efficiency.</li></ul><hr id="391f4516-3f58-80a5-bef9-daa84017dc78" dir="auto"/><h2 id="391f4516-3f58-800e-a7d9-d546bbf509fe" style="display:inline-block" dir="auto">Working Principle</h2><p id="391f4516-3f58-80f9-852b-d3dd5bcfa1bb" class="" dir="auto">Algorithms such as the <strong>Porter Stemmer</strong> remove common suffixes like <strong>-ing, -ed, -ly, -es</strong> without considering the grammatical meaning.</p><h3 id="391f4516-3f58-80ef-bd6d-e85f3ac9937f" style="display:inline-block" dir="auto">Workflow</h3><pre id="391f4516-3f58-8019-a308-c0f705d8cc20" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Playing
+Played
+Plays
+        ↓
+Porter Stemmer
+        ↓
+Play</code></pre><hr id="391f4516-3f58-80f9-9352-cf85ef52718f" dir="auto"/><h2 id="391f4516-3f58-8013-beb4-ca542526094f" style="display:inline-block" dir="auto">Example</h2><table id="391f4516-3f58-80fd-b6eb-d1726654e0f6" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="391f4516-3f58-80f0-9811-ea9ac5bf13e0" dir="ltr"><th id="|DFM" class="simple-table-header-color simple-table-header">Original Word</th><th id="Yurz" class="simple-table-header-color simple-table-header">Stem</th></tr></thead><tbody><tr id="391f4516-3f58-80f4-85e9-c36dfeb53e02" dir="ltr"><td id="|DFM" class="">Playing</td><td id="Yurz" class="">Play</td></tr><tr id="391f4516-3f58-80ef-95dd-d81d9803d55f" dir="ltr"><td id="|DFM" class="">Played</td><td id="Yurz" class="">Play</td></tr><tr id="391f4516-3f58-8045-be61-dc606deffb0b" dir="ltr"><td id="|DFM" class="">Playingly</td><td id="Yurz" class="">Playingli</td></tr><tr id="391f4516-3f58-80f8-8c41-ca0e08c08064" dir="ltr"><td id="|DFM" class="">Studies</td><td id="Yurz" class="">Studi</td></tr></tbody></table><hr id="391f4516-3f58-80a5-9e5c-c403e2e61207" dir="auto"/><h2 id="391f4516-3f58-80c6-9409-d8001320337e" style="display:inline-block" dir="auto">Advantages</h2><ul id="391f4516-3f58-80a9-a6cb-f2a4064a32ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fast execution.</li></ul><ul id="391f4516-3f58-80ac-b9e7-e09c97d4c080" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simple implementation.</li></ul><ul id="391f4516-3f58-8049-a74b-da5a2c0f3fc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduces storage requirements.</li></ul><ul id="391f4516-3f58-800c-a278-ec4b48245844" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Suitable for search engines.</li></ul><hr id="391f4516-3f58-800d-93a1-eaeed65bd9d5" dir="auto"/><h2 id="391f4516-3f58-80f9-a91f-ef340c12d54a" style="display:inline-block" dir="auto">Limitations</h2><ul id="391f4516-3f58-8021-8a6c-c0d8739ffe21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Produces non-dictionary words.</li></ul><ul id="391f4516-3f58-8074-9152-ecb9f8aa6f5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ignores grammar.</li></ul><ul id="391f4516-3f58-807d-81af-cf881ea34599" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lower semantic accuracy.</li></ul><hr id="391f4516-3f58-808d-bcb4-e54eb6641230" dir="auto"/><h2 id="391f4516-3f58-808e-8119-fb5631f41961" style="display:inline-block" dir="auto">Applications</h2><ul id="391f4516-3f58-80bb-963b-df815d3b8971" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Search Engines</li></ul><ul id="391f4516-3f58-809b-b4e3-c5e11434d8e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Information Retrieval</li></ul><ul id="391f4516-3f58-80ae-96b0-f8c36fea84d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Document Classification</li></ul><ul id="391f4516-3f58-8046-a058-fe6fb2e6407a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Text Mining</li></ul><hr id="391f4516-3f58-8047-ba66-cdc253abb27a" dir="auto"/><h1 id="391f4516-3f58-80b9-a8d2-cec513f625af" style="display:inline-block" dir="auto">6. Lemmatization</h1><h2 id="391f4516-3f58-8024-b493-fd3624db8817" style="display:inline-block" dir="auto">Definition</h2><p id="391f4516-3f58-8080-9d9e-d4bd6988e0ef" class="" dir="auto">Lemmatization is the process of converting a word into its dictionary (lemma) form using vocabulary and grammatical analysis.</p><hr id="391f4516-3f58-8003-b0d2-ffe63d7ecf18" dir="auto"/><h2 id="391f4516-3f58-800c-b4a3-e243e9ecfc49" style="display:inline-block" dir="auto">Purpose</h2><ul id="391f4516-3f58-808a-a1db-c581c55d9f25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Produces meaningful root words.</li></ul><ul id="391f4516-3f58-80d1-b780-ee7e1de2b532" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Preserves semantic information.</li></ul><ul id="391f4516-3f58-8012-865f-c615a9195a1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves language understanding.</li></ul><hr id="391f4516-3f58-80be-ac2a-c98eacd540f2" dir="auto"/><h2 id="391f4516-3f58-800a-bd96-ccc5cd68788b" style="display:inline-block" dir="auto">Working Principle</h2><p id="391f4516-3f58-8086-8d0d-e081740e5891" class="" dir="auto">Unlike stemming, lemmatization considers the word&#x27;s <strong>part of speech (POS)</strong> and grammatical context before converting it into its base form.</p><h3 id="391f4516-3f58-804a-8f5a-cd25ae0a6874" style="display:inline-block" dir="auto">Workflow</h3><pre id="391f4516-3f58-80e5-9fca-c26026944c9e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Running
+        ↓
+POS Tagging
+        ↓
+Lemma
+        ↓
+Run</code></pre><hr id="391f4516-3f58-80eb-88ad-c534a018b7f5" dir="auto"/><h2 id="391f4516-3f58-8096-8e69-cbdf8ddfb80b" style="display:inline-block" dir="auto">Example</h2><table id="391f4516-3f58-80d5-9723-d4e2cef00442" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="391f4516-3f58-80bc-9e28-fafa3226a791" dir="ltr"><th id="V&gt;e~" class="simple-table-header-color simple-table-header">Original Word</th><th id="I[xy" class="simple-table-header-color simple-table-header">Lemma</th></tr></thead><tbody><tr id="391f4516-3f58-80a1-a16a-eadfdf0d43c5" dir="ltr"><td id="V&gt;e~" class="">Running</td><td id="I[xy" class="">Run</td></tr><tr id="391f4516-3f58-804f-941d-c57881379bbf" dir="ltr"><td id="V&gt;e~" class="">Better</td><td id="I[xy" class="">Good</td></tr><tr id="391f4516-3f58-8024-adda-c567ce91bb9a" dir="ltr"><td id="V&gt;e~" class="">Children</td><td id="I[xy" class="">Child</td></tr><tr id="391f4516-3f58-80be-a52b-e0fe0c002700" dir="ltr"><td id="V&gt;e~" class="">Studies</td><td id="I[xy" class="">Study</td></tr></tbody></table><hr id="391f4516-3f58-8033-89d9-fe16e781ae12" dir="auto"/><h2 id="391f4516-3f58-80e7-96e7-ff89d92c7c34" style="display:inline-block" dir="auto">Advantages</h2><ul id="391f4516-3f58-80d1-86fe-ea17cee9fde7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Produces valid dictionary words.</li></ul><ul id="391f4516-3f58-80fb-be2e-d1cacdc8e6ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Higher accuracy.</li></ul><ul id="391f4516-3f58-8023-9831-fe510e982762" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Better semantic representation.</li></ul><ul id="391f4516-3f58-8050-8edd-ff38a054a7df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Suitable for advanced NLP tasks.</li></ul><hr id="391f4516-3f58-80d5-a970-e8814fe076a0" dir="auto"/><h2 id="391f4516-3f58-80e6-ac43-c19dd59709c7" style="display:inline-block" dir="auto">Limitations</h2><ul id="391f4516-3f58-80e3-a967-fee87050538e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Computationally expensive.</li></ul><ul id="391f4516-3f58-8004-84c8-eb8a893f8e89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Requires dictionaries and linguistic resources.</li></ul><ul id="391f4516-3f58-80ad-8914-da5969cac137" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Slower than stemming.</li></ul><hr id="391f4516-3f58-80e3-ab8a-ef9b761b2d00" dir="auto"/><h2 id="391f4516-3f58-801a-938a-e8fdb809468d" style="display:inline-block" dir="auto">Applications</h2><ul id="391f4516-3f58-8048-b62f-d9c87171e35b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chatbots</li></ul><ul id="391f4516-3f58-80c3-9b0b-e3938c536e62" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Machine Translation</li></ul><ul id="391f4516-3f58-8001-9b2d-fa6fdbfa8240" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Question Answering</li></ul><ul id="391f4516-3f58-8076-b97c-d7f379946d4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Text Summarization</li></ul><ul id="391f4516-3f58-80bf-9c32-f3f4c512d559" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Information Retrieval</li></ul><hr id="391f4516-3f58-8062-977d-ed44e402b7a2" dir="auto"/><h1 id="391f4516-3f58-8034-a3d4-d930335c48a3" style="display:inline-block" dir="auto">7. Noise Removal</h1><h2 id="391f4516-3f58-800d-94b1-da982d92f72a" style="display:inline-block" dir="auto">Definition</h2><p id="391f4516-3f58-809f-a0e7-e2d1af1dd8ee" class="" dir="auto">Noise Removal is the process of eliminating irrelevant or unwanted elements from text, such as URLs, HTML tags, emojis, punctuation, numbers, special characters, and extra spaces.</p><hr id="391f4516-3f58-8023-90c7-dd9fbb49e793" dir="auto"/><h2 id="391f4516-3f58-8037-9579-c462cc8ecac3" style="display:inline-block" dir="auto">Purpose</h2><ul id="391f4516-3f58-80bb-b124-ffda931606d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves text quality.</li></ul><ul id="391f4516-3f58-8072-8079-e20826386ce9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Removes irrelevant information.</li></ul><ul id="391f4516-3f58-8073-b5b0-f8a723afb9ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enhances model accuracy.</li></ul><hr id="391f4516-3f58-8007-b57c-e866e0c47dec" dir="auto"/><h2 id="391f4516-3f58-80bb-9c12-e8d41172e8c9" style="display:inline-block" dir="auto">Working Principle</h2><p id="391f4516-3f58-807d-b7a1-c61fcce425ff" class="" dir="auto">Regular expressions (Regex), predefined rules, and text filters identify unwanted characters and remove them before further processing.</p><h3 id="391f4516-3f58-805a-8f40-fbead3fa7a12" style="display:inline-block" dir="auto">Workflow</h3><pre id="391f4516-3f58-804c-bc3a-f8ba6aa37d0a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Raw Text
+      ↓
+Detect Noise
+      ↓
+Remove Noise
+      ↓
+Clean Text</code></pre><hr id="391f4516-3f58-8098-8087-eeaee06f730e" dir="auto"/><h2 id="391f4516-3f58-80f0-80de-cc99eacca19a" style="display:inline-block" dir="auto">Example</h2><p id="391f4516-3f58-8043-a5c1-f5b226ee4927" class="" dir="auto"><strong>Input</strong></p><pre id="391f4516-3f58-80c1-8581-d53c44ae26d9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Visit https://example.com 😊 #NLP!!!</code></pre><p id="391f4516-3f58-8042-810b-e76f5b3b0cd9" class="" dir="auto"><strong>Output</strong></p><pre id="391f4516-3f58-801f-94ab-cf2897eb9c5e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Visit NLP</code></pre><hr id="391f4516-3f58-8010-b59f-e0b5a5fc2ba3" dir="auto"/><h2 id="391f4516-3f58-8057-b8b7-ce1698c33e23" style="display:inline-block" dir="auto">Advantages</h2><ul id="391f4516-3f58-80d0-a503-cd8f4a810cd4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cleaner dataset.</li></ul><ul id="391f4516-3f58-805a-b364-e0486c41afa3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Better prediction accuracy.</li></ul><ul id="391f4516-3f58-8012-8c6d-dd82a16a31a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduces processing time.</li></ul><ul id="391f4516-3f58-805d-9bb8-fc2c67c0c505" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves feature extraction.</li></ul><hr id="391f4516-3f58-80c3-8d26-e019f58e22c4" dir="auto"/><h2 id="391f4516-3f58-80be-acda-f5d7bc162336" style="display:inline-block" dir="auto">Limitations</h2><ul id="391f4516-3f58-8047-9ab2-e2791e3d7cbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Useful symbols may be removed accidentally.</li></ul><ul id="391f4516-3f58-8067-8b56-fd2275707649" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Different datasets require different cleaning rules.</li></ul><ul id="391f4516-3f58-8040-ba75-d1789700f8eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Over-cleaning may remove important information.</li></ul><hr id="391f4516-3f58-808c-aa51-c993a0f9e24f" dir="auto"/><h2 id="391f4516-3f58-8078-9709-dc4398dd010d" style="display:inline-block" dir="auto">Applications</h2><ul id="391f4516-3f58-8052-9dc9-d9274f5b1911" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Social Media Analytics</li></ul><ul id="391f4516-3f58-804f-8e5b-fddd7a68614f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Spam Detection</li></ul><ul id="391f4516-3f58-805c-a817-e05049f50a16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Web Scraping</li></ul><ul id="391f4516-3f58-8078-bcd3-d66e0c4dbcab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Text Classification</li></ul><hr id="391f4516-3f58-8020-b1de-f4ff70093f29" dir="auto"/><h1 id="391f4516-3f58-8099-86c4-fa4c5477fd21" style="display:inline-block" dir="auto">8. Text Cleaning</h1><h2 id="391f4516-3f58-8021-b820-dd24212b376a" style="display:inline-block" dir="auto">Definition</h2><p id="391f4516-3f58-8079-955c-d94748d3390f" class="" dir="auto">Text Cleaning is the overall process of preparing raw textual data by combining preprocessing techniques such as noise removal, case normalization, stop-word removal, spelling correction, and whitespace normalization.</p><hr id="391f4516-3f58-80a7-acd6-c3b938de6884" dir="auto"/><h2 id="391f4516-3f58-8016-92bb-f1adca427567" style="display:inline-block" dir="auto">Purpose</h2><ul id="391f4516-3f58-80a3-a3d0-cdcf656aee67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Produces high-quality input data.</li></ul><ul id="391f4516-3f58-8025-8f5c-ea53eadbecb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves NLP model performance.</li></ul><ul id="391f4516-3f58-80fe-996e-da52ef522018" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Standardizes text format.</li></ul><hr id="391f4516-3f58-80fc-848a-c332a3e6a1d7" dir="auto"/><h2 id="391f4516-3f58-8099-b08b-ea7817e75dd1" style="display:inline-block" dir="auto">Working Principle</h2><p id="391f4516-3f58-8041-a630-f319b94aff88" class="" dir="auto">Multiple preprocessing techniques are applied sequentially to transform raw, inconsistent text into clean and structured data suitable for NLP models.</p><h3 id="391f4516-3f58-80b5-88fa-e2524d5b88ed" style="display:inline-block" dir="auto">Workflow</h3><pre id="391f4516-3f58-8070-99d2-c661c58f3b52" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Raw Text
+      ↓
+Noise Removal
+      ↓
+Case Normalization
+      ↓
+Stop-word Removal
+      ↓
+Stemming/Lemmatization
+      ↓
+Clean Text</code></pre><hr id="391f4516-3f58-805f-9ecd-da19caf4a701" dir="auto"/><h2 id="391f4516-3f58-80cc-a9ba-d1907d28f82c" style="display:inline-block" dir="auto">Example</h2><p id="391f4516-3f58-80ac-92a8-e977c0918d11" class="" dir="auto"><strong>Input</strong></p><pre id="391f4516-3f58-80a7-9b7f-d1d95aee3df6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Hello!!! 😊 I    LOVE NLP!!!</code></pre><p id="391f4516-3f58-8033-ab2a-c769718aee6f" class="" dir="auto"><strong>Output</strong></p><pre id="391f4516-3f58-8039-9118-ebd49f0e53d3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">hello love nlp</code></pre><hr id="391f4516-3f58-80ef-9dc8-c6c9d105d920" dir="auto"/><h2 id="391f4516-3f58-808f-bc03-eb7872ea2a5e" style="display:inline-block" dir="auto">Advantages</h2><ul id="391f4516-3f58-80fd-b480-c1a7b871a733" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Increases model accuracy.</li></ul><ul id="391f4516-3f58-80e5-a798-c617629601d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Produces consistent data.</li></ul><ul id="391f4516-3f58-80fa-9dd9-d0e329502b73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduces redundancy.</li></ul><ul id="391f4516-3f58-8042-b9e4-c02b3597dd44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Improves feature engineering.</li></ul><hr id="391f4516-3f58-80f9-81eb-e56b5ff63524" dir="auto"/><h2 id="391f4516-3f58-802b-8a1b-e05b72e6c242" style="display:inline-block" dir="auto">Limitations</h2><ul id="391f4516-3f58-800c-9482-e9527bd367b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Time-consuming for large datasets.</li></ul><ul id="391f4516-3f58-80c9-bbfb-e57b084682ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Requires task-specific preprocessing rules.</li></ul><ul id="391f4516-3f58-80d5-87ed-dc65d3292c7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Excessive cleaning may remove useful information.</li></ul><hr id="391f4516-3f58-806d-8c20-dc27a92fdd6f" dir="auto"/><h2 id="391f4516-3f58-806f-a7dc-f8d0ce676063" style="display:inline-block" dir="auto">Applications</h2><ul id="391f4516-3f58-8026-b175-e161e5f70762" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sentiment Analysis</li></ul><ul id="391f4516-3f58-8078-9b76-dd3f6bce442b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Recommendation Systems</li></ul><ul id="391f4516-3f58-80d9-9ee0-e0fb49cecbd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Machine Learning Pipelines</li></ul><ul id="391f4516-3f58-8067-bb30-ff0e16b8ccd8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Search Engines</li></ul><ul id="391f4516-3f58-80af-88d6-f19b5c47058d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Document Classification</li></ul><p id="392f4516-3f58-8042-ae52-c33a7df6deb5" class="" dir="auto">
+</p><p id="392f4516-3f58-80fa-b1f9-eae5f51fc279" class="" dir="auto">
+</p><p id="392f4516-3f58-80e6-9ac4-dd7dcb7cb352" class="" dir="auto">
+</p><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-icon="💡" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="392f4516-3f58-8027-ae6e-c3d252f2e202" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="💡"></span></div><div style="width:100%"><p id="392f4516-3f58-8066-9044-ef6d232e03f1" class="" dir="auto">/</p></div></aside><p id="392f4516-3f58-8055-893a-d2347db0f18b" class="" dir="auto">
+</p><p id="392f4516-3f58-8059-b3e7-d8820d81eb32" class="" dir="auto">
+</p><div id="392f4516-3f58-80fc-8aed-e4ca012709df" class="tab" data-notion-tab-container="" dir="ltr"><details id="392f4516-3f58-8093-8868-ed6c8b2aea9d" open="" class="tab-page" data-notion-tab-page=""><summary>Tab 1</summary><div class="indented"><p id="392f4516-3f58-8037-b334-f19382d9f326" class="" dir="auto">nklrglktrh</p></div></details><details id="392f4516-3f58-808d-ae53-d115d2f12f8d" open="" class="tab-page" data-notion-tab-page=""><summary>Tab 2</summary><div class="indented"><p id="392f4516-3f58-80e7-9605-e93a0a9fdcda" class="" dir="auto">jtyj</p></div></details><details id="392f4516-3f58-809f-9382-f91e0dadf847" open="" class="tab-page" data-notion-tab-page=""><summary>Tab 3</summary><div class="indented"><p id="392f4516-3f58-8095-8198-e2ccb18f0613" class="" dir="auto">ftjdy</p></div></details></div><p id="392f4516-3f58-8056-97c6-db294d172f1f" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
